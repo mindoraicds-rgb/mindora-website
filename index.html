@@ -405,6 +405,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
   .js .hero h1, .js .hero .hero-sub, .js .hero .hero-cta, .js .hero .hero-tagline, .js .hero .motif { opacity: 1; transform: none; }
 }
 </style>
+<script src="content.js"></script>
 </head>
 <body>
 <!-- UTILITY BAR -->
@@ -1015,7 +1016,8 @@ function deepMerge(base, over){
 }
 function loadContent(){
   let saved={}; try{ saved=JSON.parse(localStorage.getItem('mindora_content')||'{}'); }catch(e){}
-  return deepMerge(DEFAULTS, saved||{});
+  var pub=(typeof window!=='undefined'&&window.MINDORA_CONTENT)?window.MINDORA_CONTENT:{};
+  return deepMerge(deepMerge(DEFAULTS, pub), saved||{});
 }
 const C = loadContent();
 const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
