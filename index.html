@@ -430,6 +430,184 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .js .hero h1, .js .hero .hero-sub, .js .hero .hero-cta, .js .hero .hero-tagline, .js .hero .motif { opacity: 1; transform: none; }
 }
+
+/* ============================================================
+   DESIGN REFRESH (Dec 2026): lighter colours, simpler home,
+   and one shared "speech bubble" shape used across every page.
+   The bubble shape = rounded corners with one small corner,
+   like a message bubble. It appears on the hero photo, cards,
+   step numbers, panels and the small icon beside each label.
+   ============================================================ */
+:root {
+  --paper: #FBF7F1;          /* warm light background */
+  --paper-2: #F5EEF7;        /* soft lilac panel */
+  --bubble: 28px 28px 28px 6px;
+  --bubble-sm: 16px 16px 16px 4px;
+}
+body { background: var(--paper); }
+section { padding: 88px 0; }
+
+/* the small speech-bubble mark beside every section label */
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; }
+.eyebrow::before { content: ""; width: 15px; height: 13px; flex-shrink: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M4 0h16a4 4 0 014 4v9a4 4 0 01-4 4H10l-6 4v-4a4 4 0 01-4-4V4a4 4 0 014-4z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M4 0h16a4 4 0 014 4v9a4 4 0 01-4 4H10l-6 4v-4a4 4 0 01-4-4V4a4 4 0 014-4z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.eyebrow.gold { color: var(--purple-mid); }
+.bubble-shape { border-radius: var(--bubble-sm); }
+
+/* UTILITY BAR + HEADER: light */
+.utility { background: var(--paper-2); color: var(--ink); border-bottom: 1px solid var(--line); }
+.utility-left a { color: var(--ink); } .utility-left a:hover { color: var(--purple); }
+.utility-left svg { color: var(--purple-mid); }
+.utility-social a { background: #fff; color: var(--purple); border: 1px solid var(--line); }
+.utility-social a:hover { background: var(--purple); color: #fff; }
+header.nav { background: rgba(251,247,241,0.92); }
+header.nav.scrolled { background: rgba(251,247,241,0.98); }
+
+/* HERO: one photo, one sentence, one button */
+.hero { background: var(--paper); color: var(--ink); animation: none; padding: 64px 0 72px; }
+.hero::before { top: auto; bottom: -140px; right: auto; left: -160px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(181,137,201,0.22) 0%, transparent 68%); }
+.hero::after { display: none; }
+.hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 60px; }
+.hero h1 { color: var(--purple-deep); font-size: clamp(36px, 5vw, 58px); }
+.hero h1 em { color: var(--purple-mid); }
+.hero-sub { color: var(--ink-soft); font-size: 20px; max-width: 470px; margin-bottom: 30px; }
+.hero-media { position: relative; margin: 0; }
+.hero-media::before { content: ""; position: absolute; inset: 22px -18px -18px 22px; background: var(--lilac-soft); border-radius: var(--bubble); z-index: 0; }
+.hero-media img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: var(--bubble); box-shadow: var(--shadow-md); background: var(--lilac-soft); }
+.photo-credit { position: relative; z-index: 1; font-size: 11.5px; color: var(--ink-soft); margin-top: 26px; text-align: right; }
+.photo-credit a { text-decoration: underline; text-underline-offset: 2px; }
+.js .hero .eyebrow, .js .hero .hero-media { opacity: 0; transform: translateY(22px); animation: heroIn .85s cubic-bezier(.2,.7,.2,1) forwards; }
+.hero .hero-media { animation-delay: .18s; }
+
+/* WHO WE HELP */
+.who { padding-top: 76px; background: #fff; }
+.quick-card { border-radius: var(--bubble); box-shadow: var(--shadow-sm); }
+
+/* WHY FAMILIES COME */
+.problem { background: var(--paper); }
+.problem-item .ic { border-radius: 12px 12px 12px 3px; }
+
+/* HOW IT WORKS */
+.how { background: var(--paper-2); }
+.how-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 60px; align-items: center; }
+.how-intro h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px; }
+.how-intro p { color: var(--ink-soft); font-size: 17.5px; margin-bottom: 26px; }
+.trust-chips { display: flex; flex-direction: column; gap: 12px; }
+.trust-chips .strip-item { font-size: 15px; }
+.steps { display: flex; flex-direction: column; gap: 18px; }
+.step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--bubble); padding: 26px 28px; box-shadow: var(--shadow-sm); }
+.step-num { width: 56px; height: 50px; display: grid; place-items: center; background: var(--purple); color: #fff; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.step:nth-child(2) .step-num { background: var(--teal); }
+.step:nth-child(3) .step-num { background: var(--purple-mid); }
+.step-label { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.step h3 { font-size: 21px; margin: 4px 0 6px; }
+.step p { font-size: 15px; color: var(--ink-soft); line-height: 1.55; }
+
+/* PROGRAMS, grouped into three */
+.progs { background: #fff; }
+.prog-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.prog-group { background: var(--paper); border: 1px solid var(--line); border-radius: var(--bubble); padding: 32px 28px; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease; }
+.prog-group:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.prog-group .pg-ic { width: 50px; height: 46px; border-radius: var(--bubble-sm); display: grid; place-items: center; color: #fff; margin-bottom: 18px; }
+.prog-group h3 { font-size: 22px; margin-bottom: 8px; }
+.prog-group > p { font-size: 15px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 18px; }
+.pg-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-chip { font-size: 13.5px; font-weight: 600; color: var(--purple-deep); background: #fff; border: 1px solid var(--line); border-radius: 100px; padding: 6px 13px; }
+.prog-card { border-radius: var(--bubble); }
+
+/* WHO WE ARE + REACH */
+.about-teaser { background: var(--paper); }
+.reach { background: #fff; border: 1px solid var(--line); border-radius: var(--bubble); padding: 36px 32px; box-shadow: var(--shadow-sm); }
+.reach .stats-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+
+/* STATS anywhere: light */
+.stats { background: var(--paper-2); color: var(--ink); }
+.stat .num { color: var(--purple); }
+.stat .lbl { color: var(--ink-soft); }
+.stat .plus { color: var(--purple-mid); }
+
+/* VALUES (About page): light */
+.values { background: var(--paper-2); color: var(--ink); }
+.values h2 { color: var(--purple-deep); } .values .sec-head p { color: var(--ink-soft); }
+.principle { border-top: 1px solid var(--line); }
+.principle .pn { color: var(--purple-mid); }
+.principle h4 { color: var(--ink); } .principle p { color: var(--ink-soft); }
+.hhh-sec { background: #fff; }
+.hhh { margin-bottom: 0; }
+.hhh-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--bubble); }
+.hhh-card .w { color: var(--purple); } .hhh-card p { color: var(--ink-soft); }
+
+/* moved "program, not a pile of appointments" on the Programs page */
+.approach-moved { background: var(--paper-2); }
+.comp-card { border-radius: var(--bubble); background: #fff; }
+.comp-num { color: var(--purple-mid); }
+
+/* other cards share the bubble shape */
+.detail-card, .team-card, .news-card, .testi-card, .event-card, .contact-info-card { border-radius: var(--bubble); }
+
+/* CALL-TO-ACTION PANELS: light */
+.cta-band, .theme-schools .cta-band, .theme-parents .cta-band { background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: var(--bubble); }
+.theme-parents .cta-band, .theme-schools .cta-band, .theme-pros .cta-band { background: var(--accent-soft); }
+.cta-band::before { top: -70px; right: -50px; width: 260px; height: 230px; border-radius: 60px 60px 60px 14px; background: rgba(181,137,201,0.18); }
+.cta-band h2 { color: var(--purple-deep); }
+.cta-band p { color: var(--ink-soft); }
+.cta-band .btn-ghost { background: transparent; color: var(--purple); border: 1.5px solid var(--lilac); }
+.cta-band .btn-ghost:hover { background: #fff; }
+.theme-parents .cta-band .btn-ghost, .theme-schools .cta-band .btn-ghost, .theme-pros .cta-band .btn-ghost { color: var(--accent); }
+
+/* INNER PAGE TOPS: light, with a faint bubble */
+.page-hero, .page-hero.themed { background: linear-gradient(170deg, var(--paper-2) 0%, var(--paper) 100%); color: var(--ink); border-bottom: 1px solid var(--line); }
+.page-hero.themed { background: linear-gradient(170deg, var(--accent-soft) 0%, var(--paper) 100%); }
+.page-hero::after { bottom: -90px; right: 6%; width: 300px; height: 260px; border-radius: 70px 70px 70px 16px; background: rgba(181,137,201,0.16); }
+.page-hero .eyebrow, .theme-parents .page-hero .eyebrow, .theme-schools .page-hero .eyebrow, .theme-pros .page-hero .eyebrow { color: var(--accent-bright); }
+.page-hero h1 { color: var(--purple-deep); }
+.page-hero.themed h1 { color: var(--accent-deep); }
+.page-hero p { color: var(--ink-soft); }
+.crumb { color: var(--ink-soft); }
+.crumb span { color: var(--accent-bright); }
+
+/* FOOTER: light, with the newsletter sign-up */
+footer.foot { background: var(--paper-2); color: var(--ink); border-top: 1px solid var(--line); }
+.foot-brand .brand-name { color: var(--purple-deep); }
+.foot-brand .brand-tag { color: var(--ink-soft) !important; }
+.foot-brand p { color: var(--ink-soft); }
+.foot-social a { background: #fff; color: var(--purple); border: 1px solid var(--line); }
+.foot-social a:hover { background: var(--purple); color: #fff; }
+.foot-col h5 { color: var(--purple-deep); }
+.foot-col a { color: var(--ink-soft); } .foot-col a:hover { color: var(--purple); }
+.foot-contact p { color: var(--ink-soft); }
+.foot-contact svg { color: var(--purple-mid); }
+.foot-news { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--bubble); padding: 28px 32px; margin-bottom: 34px; }
+.foot-news h5 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--purple-deep); margin-bottom: 4px; }
+.foot-news p { font-size: 14.5px; color: var(--ink-soft); }
+.foot-news .nl-form input { border: 1.5px solid var(--line); background: var(--paper); }
+.foot-news .nl-form input:focus { outline: 2px solid var(--lilac); }
+.foot-bottom { border-top: 1px solid var(--line); color: var(--ink-soft); }
+
+@media (max-width: 980px) {
+  .hero { padding: 34px 0 44px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+  .hero h1 { font-size: clamp(32px, 8.4vw, 44px); margin-bottom: 14px; }
+  .hero .eyebrow { margin-bottom: 12px; }
+  .hero-sub { font-size: 17.5px; margin-bottom: 20px; }
+  .hero-media::before { inset: 12px -10px -10px 12px; }
+  .hero-media img { aspect-ratio: auto; height: clamp(190px, 28vh, 280px); }
+  .photo-credit { margin-top: 16px; }
+  .how-grid, .prog-groups, .foot-news { grid-template-columns: 1fr; }
+  .how-grid { gap: 36px; }
+  .who { padding-top: 56px; }
+  .foot-news { padding: 24px; gap: 16px; }
+}
+@media (max-width: 560px) {
+  .step { grid-template-columns: 46px 1fr; gap: 14px; padding: 22px 20px; }
+  .step-num { width: 46px; height: 42px; font-size: 19px; }
+  .reach { padding: 28px 22px; }
+  .cta-band { padding: 46px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero .eyebrow, .js .hero .hero-media { opacity: 1; transform: none; }
+}
 </style>
 <script src="content.js"></script>
 </head>
@@ -485,30 +663,27 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <main>
 <!-- ============================================================ HOME ============================================================ -->
 <div class="page active" id="page-home">
+<!-- 1. HERO: one photo, one sentence, one booking button -->
 <section class="hero" data-section="hero">
 <div class="wrap hero-grid">
-<div>
+<div class="hero-copy">
+<span class="eyebrow"><span data-tk="t013">Home</span> · <span data-tk="t014">Hope</span> · <span data-tk="t015">Harmony</span></span>
 <h1><span data-edit="hero.titleA">Support that follows your child</span> <em data-edit="hero.titleEm">everywhere</em> <span data-edit="hero.titleB">they grow</span></h1>
-<p class="hero-sub" data-edit="hero.sub">Children don't develop in a therapy room alone. They grow at home, at school, in everyday life. Mindora brings structured, professional developmental support into the places your child actually lives — and coordinates it all, so you never have to hold it together by yourself.</p>
-<div class="hero-cta">
-<span class="btn" onclick="go('parents')" style="background:#fff;color:var(--purple)"><span data-edit="hero.btn1">Find support for your child</span></span>
-<span class="btn btn-ghost btn-arrow" onclick="go('about')"><span data-edit="hero.btn2">How Mindora works</span> <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span>
+<p class="hero-sub" data-tk="t400">Support at home, at school and in everyday life, here in Kampala.</p>
+<div class="hero-cta"><span class="btn btn-primary btn-arrow" onclick="go('contact')"><span data-tk="t401">Book a first conversation</span> <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span></div>
 </div>
-<div class="hero-tagline"><span data-tk="t013">Home</span><span class="dot"></span><span data-tk="t014">Hope</span><span class="dot"></span><span data-tk="t015">Harmony</span></div>
-</div>
-<div>
-<div class="motif">
-<div class="motif-ring motif-env m-home"><div class="lab"><span>Home</span><small>family routines</small></div></div>
-<div class="motif-ring motif-env m-school"><div class="lab"><span>School</span><small>daily learning</small></div></div>
-<div class="motif-ring motif-env m-comm"><div class="lab"><span>Community</span><small>clinic &amp; beyond</small></div></div>
-<div class="motif-ring motif-center"><span>Your<br/>child</span></div>
-</div>
-</div>
+<figure class="hero-media">
+<!-- To use your own photo: put its address in content.js under "images": { "hero": "..." } -->
+<img id="heroImg" alt="A child's hand stacking colourful wooden blocks" src="https://images.unsplash.com/photo-1541692641319-981cc79ee10a?ixlib=rb-4.1.0&fm=jpg&q=75&fit=crop&crop=entropy&w=1000" srcset="https://images.unsplash.com/photo-1541692641319-981cc79ee10a?ixlib=rb-4.1.0&fm=jpg&q=75&fit=crop&crop=entropy&w=600 600w, https://images.unsplash.com/photo-1541692641319-981cc79ee10a?ixlib=rb-4.1.0&fm=jpg&q=75&fit=crop&crop=entropy&w=1000 1000w, https://images.unsplash.com/photo-1541692641319-981cc79ee10a?ixlib=rb-4.1.0&fm=jpg&q=75&fit=crop&crop=entropy&w=1400 1400w" sizes="(max-width: 980px) 92vw, 520px" fetchpriority="high"/>
+<figcaption class="photo-credit" id="heroCredit">Photo: <a href="https://unsplash.com/@lastnameeaster?utm_source=mindora&amp;utm_medium=referral" rel="noopener" target="_blank">La-Rel Easter</a> on <a href="https://unsplash.com/?utm_source=mindora&amp;utm_medium=referral" rel="noopener" target="_blank">Unsplash</a></figcaption>
+</figure>
 </div>
 </section>
-<!-- QUICK ACTION CARDS -->
-<div class="quickrow" data-section="quick">
-<div class="wrap quick-grid">
+<!-- 2. WHO WE HELP -->
+<section class="who" data-section="quick">
+<div class="wrap">
+<div class="sec-head center"><span class="eyebrow" data-tk="t402">Who we help</span><h2 data-tk="t403">Where would you like to start?</h2></div>
+<div class="quick-grid">
 <div class="quick-card" onclick="go('parents')">
 <div class="qbar" style="background:var(--purple)"></div>
 <div class="quick-num" data-tk="t016" style="color:var(--purple)">01 — Families</div>
@@ -535,40 +710,8 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 </div>
 </div>
 </div>
-<!-- TRUST STRIP -->
-<div class="strip" data-section="trust" style="margin-top:72px;">
-<div class="wrap strip-inner">
-<div class="strip-item" data-tk="t028"><svg fill="none" height="18" viewbox="0 0 20 20" width="18"><path d="M10 1l2.5 5 5.5.8-4 3.9.9 5.5L10 19.5 5.1 16.2l.9-5.5-4-3.9L7.5 6 10 1z" fill="currentColor"></path></svg> Needs-based, not diagnosis-dependent</div>
-<div class="strip-item" data-tk="t029"><svg fill="none" height="18" viewbox="0 0 20 20" width="18"><path d="M3 10l4 4 10-10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg> One coordinated team, one plan</div>
-<div class="strip-item" data-tk="t030"><svg fill="none" height="18" viewbox="0 0 20 20" width="18"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 4v4l3 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg> Support matched to real need</div>
-</div>
-</div>
-<!-- ABOUT TEASER + COLLAGE -->
-<section class="about-teaser" data-section="about">
-<div class="wrap teaser-grid">
-<div>
-<span class="eyebrow" data-tk="t031">Who we are</span>
-<h2 data-edit="about.title" style="font-size:clamp(28px,3.6vw,40px);margin-bottom:18px;">A better-built system for children who need more than a classroom can give</h2>
-<p data-edit="about.p1" style="color:var(--ink-soft);font-size:17.5px;margin-bottom:16px;">Mindora is a Ugandan organization that designs and delivers structured developmental and inclusion support for children — bringing qualified professionals, coordinated programs, and real follow-through into homes, schools, and communities.</p>
-<p data-edit="about.p2" style="color:var(--ink-soft);font-size:17.5px;margin-bottom:26px;">We were built by a clinician who watched children make progress in therapy rooms, only to lose it the moment they stepped back into a world that didn't know how to help. We exist to close that gap.</p>
-<span class="btn btn-outline btn-arrow" data-tk="t032" onclick="go('about')">Read our story <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span>
-</div>
-<div class="collage">
-<div class="imgph tall" data-img="collage0"><div class="ph-inner"><svg class="ph-pic" fill="none" height="34" viewbox="0 0 24 24" width="34"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5"></path></svg><div class="ph-label" data-tk="t033">Photo</div></div></div>
-<div class="imgph" data-img="collage1"><div class="ph-inner"><svg class="ph-pic" fill="none" height="30" viewbox="0 0 24 24" width="30"><rect height="14" rx="2" stroke="currentColor" stroke-width="1.5" width="18" x="3" y="5"></rect><path d="M5 16l4-4 3 3 3-3 4 4" stroke="currentColor" stroke-width="1.5"></path></svg><div class="ph-label" data-tk="t034">Photo</div></div></div>
-<div class="imgph" data-img="collage2"><div class="ph-inner"><svg class="ph-pic" fill="none" height="30" viewbox="0 0 24 24" width="30"><path d="M12 21s-7-4.3-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.7-7 10-7 10z" stroke="currentColor" stroke-width="1.5"></path></svg><div class="ph-label" data-tk="t035">Photo</div></div></div>
-</div>
-</div>
 </section>
-<!-- IMPACT STATS -->
-<section class="stats" data-section="stats">
-<div class="wrap">
-<div class="sec-head center" style="margin-bottom:42px;"><span class="eyebrow gold" data-tk="t036">Our reach</span><h2 data-tk="t037" style="color:#fff;">Building something measurable</h2></div>
-<div class="stats-grid" id="statsGrid"></div>
-<p data-tk="t038" style="text-align:center;color:rgba(255,255,255,0.6);font-size:13px;margin-top:28px;font-style:italic;">These figures are placeholders you can update anytime from the dashboard as Mindora grows.</p>
-</div>
-</section>
-<!-- PROBLEM -->
+<!-- 3. WHY FAMILIES COME TO US -->
 <section class="problem" data-section="problem">
 <div class="wrap problem-grid">
 <div>
@@ -582,40 +725,47 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 </div>
 </div>
 </section>
-<!-- APPROACH -->
-<section class="approach" data-section="approach">
-<div class="wrap">
-<div class="sec-head center"><span class="eyebrow teal" data-tk="t047">How Mindora works</span><h2 data-tk="t048">A program, not a pile of appointments</h2><p data-tk="t049">Every child we support gets a structured program with four parts that work together — coherent, coordinated, and built to last.</p></div>
-<div class="comp-grid">
-<div class="comp-card"><div class="bar" style="background:var(--purple)"></div><div class="comp-num" data-tk="t050">01</div><h3 data-tk="t051">Direct work with your child</h3><p data-tk="t052">Structured, goal-directed sessions with a qualified professional — addressing communication, learning, sensory, motor, or behavioural needs.</p></div>
-<div class="comp-card"><div class="bar" style="background:var(--teal)"></div><div class="comp-num" data-tk="t053">02</div><h3 data-tk="t054">Building the people around them</h3><p data-tk="t055">Practical guidance for parents and teachers — the strategies used between sessions, where most lasting change actually happens.</p></div>
-<div class="comp-card"><div class="bar" style="background:var(--gold)"></div><div class="comp-num" data-tk="t056">03</div><h3 data-tk="t057">Coordination across everyone</h3><p data-tk="t058">Where several professionals are involved, we keep them working from one shared plan — no more contradictory advice.</p></div>
-<div class="comp-card"><div class="bar" style="background:var(--lilac)"></div><div class="comp-num" data-tk="t059">04</div><h3 data-tk="t060">Review and oversight</h3><p data-tk="t061">Every program is reviewed regularly and adjusted up or down. Support stays matched to your child's real, changing needs.</p></div>
+<!-- 4. HOW IT WORKS -->
+<section class="how" data-section="how">
+<div class="wrap how-grid">
+<div class="how-intro">
+<span class="eyebrow teal" data-tk="t047">How Mindora works</span>
+<h2 data-tk="t404">Three simple steps to get started</h2>
+<p data-edit="hero.sub">Children don't develop in a therapy room alone. They grow at home, at school, in everyday life. Mindora brings structured, professional developmental support into the places your child actually lives — and coordinates it all, so you never have to hold it together by yourself.</p>
+<div class="trust-chips">
+<div class="strip-item" data-tk="t028"><svg fill="none" height="18" viewbox="0 0 20 20" width="18"><path d="M10 1l2.5 5 5.5.8-4 3.9.9 5.5L10 19.5 5.1 16.2l.9-5.5-4-3.9L7.5 6 10 1z" fill="currentColor"></path></svg> Needs-based, not diagnosis-dependent</div>
+<div class="strip-item" data-tk="t029"><svg fill="none" height="18" viewbox="0 0 20 20" width="18"><path d="M3 10l4 4 10-10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg> One coordinated team, one plan</div>
+<div class="strip-item" data-tk="t030"><svg fill="none" height="18" viewbox="0 0 20 20" width="18"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 4v4l3 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg> Support matched to real need</div>
+</div>
+</div>
+<div class="steps">
+<div class="step"><div class="step-num bubble-shape">1</div><div><div class="step-label" data-tk="t177">Step 1</div><h3 data-tk="t178">Reach out</h3><p data-tk="t179">Tell us a little about your child through the contact form or a phone call. No diagnosis needed.</p></div></div>
+<div class="step"><div class="step-num bubble-shape">2</div><div><div class="step-label" data-tk="t180">Step 2</div><h3 data-tk="t181">Intake &amp; assessment</h3><p data-tk="t182">We learn about your child's needs, strengths, and environments, and discuss what support could look like.</p></div></div>
+<div class="step"><div class="step-num bubble-shape">3</div><div><div class="step-label" data-tk="t183">Step 3</div><h3 data-tk="t184">A program begins</h3><p data-tk="t185">Your child is matched to a program and a professional. Support starts — coordinated and documented from day one.</p></div></div>
 </div>
 </div>
 </section>
-<!-- PROGRAMS -->
-<section data-section="programs" style="background:var(--lilac-mist);">
+<!-- 5. PROGRAMS (grouped) -->
+<section class="progs" data-section="programs">
 <div class="wrap">
 <div class="sec-head center"><span class="eyebrow" data-tk="t062">What we offer</span><h2 data-tk="t063">Seven programs, one coordinated system</h2><p data-tk="t064">Mindora works across every setting a child lives in. Explore the programs that make up our approach.</p></div>
-<div class="prog-grid" id="homeProgGrid"></div>
-<div style="text-align:center; margin-top:38px;"><span class="btn btn-outline btn-arrow" data-tk="t065" onclick="go('programs')">See all programs in detail <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span></div>
+<div class="prog-groups" id="homeProgGrid"></div>
+<div style="text-align:center; margin-top:34px;"><span class="btn btn-outline btn-arrow" data-tk="t065" onclick="go('programs')">See all programs in detail <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span></div>
 </div>
 </section>
-<!-- VALUES -->
-<section class="values" data-section="values">
-<div class="wrap">
-<div class="sec-head center"><span class="eyebrow gold" data-tk="t066">What we stand for</span><h2 data-tk="t067">Home, Hope &amp; Harmony</h2><p data-tk="t068">Three words hold everything we do — and four principles shape every decision we make.</p></div>
-<div class="hhh">
-<div class="hhh-card"><div class="w" data-tk="t069">Home</div><p data-tk="t070">Real change happens in a child's everyday environments. We build support around the home and the people in it, not around a clinic room.</p></div>
-<div class="hhh-card"><div class="w" data-tk="t071">Hope</div><p data-tk="t072">Every child deserves a future of participation and dignity. We work toward genuine, visible progress families can see and trust.</p></div>
-<div class="hhh-card"><div class="w" data-tk="t073">Harmony</div><p data-tk="t074">We bring the people around a child into alignment — family, school, and professionals working from one shared plan.</p></div>
+<!-- 6. WHO WE ARE + OUR REACH -->
+<section class="about-teaser" data-section="about">
+<div class="wrap teaser-grid">
+<div>
+<span class="eyebrow" data-tk="t031">Who we are</span>
+<h2 data-edit="about.title" style="font-size:clamp(28px,3.6vw,40px);margin-bottom:18px;">A better-built system for children who need more than a classroom can give</h2>
+<p data-edit="about.p1" style="color:var(--ink-soft);font-size:17.5px;margin-bottom:16px;">Mindora is a Ugandan organization that designs and delivers structured developmental and inclusion support for children — bringing qualified professionals, coordinated programs, and real follow-through into homes, schools, and communities.</p>
+<p data-edit="about.p2" style="color:var(--ink-soft);font-size:17.5px;margin-bottom:26px;">We were built by a clinician who watched children make progress in therapy rooms, only to lose it the moment they stepped back into a world that didn't know how to help. We exist to close that gap.</p>
+<span class="btn btn-outline btn-arrow" data-tk="t032" onclick="go('about')">Read our story <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span>
 </div>
-<div class="principles">
-<div class="principle"><div class="pn" data-tk="t075">01</div><div><h4 data-tk="t076">Governance precedes convenience</h4><p data-tk="t077">Every program is documented, reviewed, and governed. Children and families deserve better than informal arrangements.</p></div></div>
-<div class="principle"><div class="pn" data-tk="t078">02</div><div><h4 data-tk="t079">Environments over sessions</h4><p data-tk="t080">Most developmental change happens outside the therapy room. We build the capacity of caregivers and environments.</p></div></div>
-<div class="principle"><div class="pn" data-tk="t081">03</div><div><h4 data-tk="t082">Proportionality</h4><p data-tk="t083">We assign the level of support a child actually needs — not what is most convenient. Intensity is governed, not assumed.</p></div></div>
-<div class="principle"><div class="pn" data-tk="t084">04</div><div><h4 data-tk="t085">Dignity at every level</h4><p data-tk="t086">For the child, the family, the professional whose expertise deserves structure, and the institution trying to do right.</p></div></div>
+<div class="reach">
+<span class="eyebrow gold" data-tk="t036">Our reach</span>
+<div class="stats-grid" id="statsGrid"></div>
 </div>
 </div>
 </section>
@@ -642,20 +792,13 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div style="text-align:center; margin-top:38px;"><span class="btn btn-outline btn-arrow" data-tk="t097" onclick="go('news')">Read all stories <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span></div>
 </div>
 </section>
-<!-- NEWSLETTER -->
-<section class="newsletter" data-section="newsletter">
-<div class="wrap nl-grid">
-<div><span class="eyebrow gold" data-tk="t098">Stay connected</span><h2 data-tk="t099">Get Mindora updates</h2><p data-tk="t100">Occasional news, resources, and stories — straight to your inbox. No spam, ever.</p></div>
-<div><div class="nl-form" id="nlForm"><input name="email" placeholder="Your email address" type="email"/><button class="btn" data-tk="t101" onclick="submitForm(this,'#nlForm','Newsletter signup — Mindora')" style="background:var(--gold);color:var(--purple-deep)">Subscribe</button></div></div>
-</div>
-</section>
-<!-- CTA -->
+<!-- 7. CALL TO ACTION -->
 <section data-section="cta">
 <div class="wrap">
 <div class="cta-band">
 <h2 data-tk="t102">Let's talk about your child</h2>
 <p data-tk="t103">Every Mindora journey begins with a conversation. Tell us a little about your child, and we'll help you understand what support could look like.</p>
-<div class="hero-cta"><span class="btn" data-tk="t104" onclick="go('contact')" style="background:#fff;color:var(--teal)">Get in touch</span><span class="btn btn-ghost" data-tk="t105" onclick="go('parents')">How it works</span></div>
+<div class="hero-cta"><span class="btn btn-primary" data-tk="t104" onclick="go('contact')">Get in touch</span><span class="btn btn-outline" data-tk="t105" onclick="go('parents')">How it works</span></div>
 </div>
 </div>
 </section>
@@ -677,13 +820,23 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div class="prose"><span class="eyebrow teal" data-tk="t119">Our approach</span><h2 data-tk="t120" style="margin-top:8px">Children develop within systems, not in isolation</h2><p data-tk="t121">Developmental challenges rarely exist only within the child. They interact with environments, adult responses, routines, and expectations. So our work emphasises:</p><ul><li data-tk="t122">Development within natural environments</li><li data-tk="t123">Coordinated professional input rather than fragmented services</li><li data-tk="t124">Functional participation over isolated skill training</li><li data-tk="t125">Collaboration with institutions and caregivers</li><li data-tk="t126">Proportional intensity based on assessed need</li></ul><p data-tk="t127">We are not a clinic embedded in institutions, nor do we employ institutional staff. We are an inclusion and developmental systems partner.</p></div>
 </div>
 </section>
+<section class="hhh-sec">
+<div class="wrap">
+<div class="sec-head center"><span class="eyebrow" data-tk="t066">What we stand for</span><h2 data-tk="t067">Home, Hope &amp; Harmony</h2><p data-tk="t068">Three words hold everything we do — and four principles shape every decision we make.</p></div>
+<div class="hhh">
+<div class="hhh-card"><div class="w" data-tk="t069">Home</div><p data-tk="t070">Real change happens in a child's everyday environments. We build support around the home and the people in it, not around a clinic room.</p></div>
+<div class="hhh-card"><div class="w" data-tk="t071">Hope</div><p data-tk="t072">Every child deserves a future of participation and dignity. We work toward genuine, visible progress families can see and trust.</p></div>
+<div class="hhh-card"><div class="w" data-tk="t073">Harmony</div><p data-tk="t074">We bring the people around a child into alignment — family, school, and professionals working from one shared plan.</p></div>
+</div>
+</div>
+</section>
 <section class="values">
 <div class="wrap split" style="align-items:flex-start">
-<div><span class="eyebrow gold" data-tk="t128">Vision &amp; Mission</span><h2 data-tk="t129" style="color:#fff;font-size:34px;margin:8px 0 24px;">The future we're working toward</h2>
-<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius);padding:28px;margin-bottom:18px;"><div data-tk="t130" style="color:var(--gold);font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Vision</div><p data-tk="t131" style="color:rgba(255,255,255,0.9);font-size:17px;font-family:var(--font-display);font-style:italic;">A future where children with developmental and educational support needs are served through accessible, coordinated, and sustainable systems that work consistently across care, learning, and community environments.</p></div>
-<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius);padding:28px;"><div data-tk="t132" style="color:var(--gold);font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Mission</div><p data-tk="t133" style="color:rgba(255,255,255,0.9);font-size:17px;font-family:var(--font-display);font-style:italic;">Mindora designs, coordinates, and delivers program-based developmental support for individuals with developmental support needs — in partnership with families, professionals, schools, hospitals, and institutions.</p></div>
+<div><span class="eyebrow gold" data-tk="t128">Vision &amp; Mission</span><h2 data-tk="t129" style="font-size:34px;margin:8px 0 24px;">The future we're working toward</h2>
+<div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:18px;"><div data-tk="t130" style="color:var(--purple-mid);font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Vision</div><p data-tk="t131" style="color:var(--ink);font-size:17px;font-family:var(--font-display);font-style:italic;">A future where children with developmental and educational support needs are served through accessible, coordinated, and sustainable systems that work consistently across care, learning, and community environments.</p></div>
+<div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;"><div data-tk="t132" style="color:var(--purple-mid);font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Mission</div><p data-tk="t133" style="color:var(--ink);font-size:17px;font-family:var(--font-display);font-style:italic;">Mindora designs, coordinates, and delivers program-based developmental support for individuals with developmental support needs — in partnership with families, professionals, schools, hospitals, and institutions.</p></div>
 </div>
-<div><span class="eyebrow gold" data-tk="t134">Our principles</span><h2 data-tk="t135" style="color:#fff;font-size:34px;margin:8px 0 24px;">Four commitments</h2>
+<div><span class="eyebrow gold" data-tk="t134">Our principles</span><h2 data-tk="t135" style="font-size:34px;margin:8px 0 24px;">Four commitments</h2>
 <div class="principles" style="grid-template-columns:1fr;">
 <div class="principle" style="border-top:none;padding-top:0;"><div class="pn" data-tk="t136">01</div><div><h4 data-tk="t137">Governance precedes convenience</h4><p data-tk="t138">Every program is documented, reviewed, and governed.</p></div></div>
 <div class="principle"><div class="pn" data-tk="t139">02</div><div><h4 data-tk="t140">Environments over sessions</h4><p data-tk="t141">We build capacity in caregivers and environments, not dependency.</p></div></div>
@@ -693,12 +846,24 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 </div>
 </div>
 </section>
-<section><div class="wrap"><div class="notice"><strong data-tk="t148">A note on what we are.</strong> Mindora is a developmental and educational inclusion support organisation, incorporated in Uganda as a private company limited by shares. We are non-clinical: we do not issue medical diagnoses, prescribe treatment, or assume statutory clinical responsibility.</div><div class="cta-band" style="margin-top:30px;"><h2 data-tk="t149">Want to understand the full picture?</h2><p data-tk="t150">Explore our programs, or reach out to start a conversation.</p><div class="hero-cta"><span class="btn" data-tk="t151" onclick="go('programs')" style="background:#fff;color:var(--teal)">Explore programs</span><span class="btn btn-ghost" data-tk="t152" onclick="go('contact')">Contact us</span></div></div></div></section>
+<section><div class="wrap"><div class="notice"><strong data-tk="t148">A note on what we are.</strong> Mindora is a developmental and educational inclusion support organisation, incorporated in Uganda as a private company limited by shares. We are non-clinical: we do not issue medical diagnoses, prescribe treatment, or assume statutory clinical responsibility.</div><div class="cta-band" style="margin-top:30px;"><h2 data-tk="t149">Want to understand the full picture?</h2><p data-tk="t150">Explore our programs, or reach out to start a conversation.</p><div class="hero-cta"><span class="btn btn-primary" data-tk="t151" onclick="go('programs')">Explore programs</span><span class="btn btn-ghost" data-tk="t152" onclick="go('contact')">Contact us</span></div></div></div></section>
 </div>
 <!-- ============================================================ PROGRAMS ============================================================ -->
 <div class="page" id="page-programs">
 <section class="page-hero"><div class="wrap"><div class="crumb">Home <span data-tk="t153">/ Programs</span></div><span class="eyebrow" data-tk="t154">Our programs</span><h1 data-tk="t155">Seven programs that work as one coordinated system</h1><p data-tk="t156">Mindora delivers support across every environment a child lives in — and to the families, schools, and professionals around them.</p></div></section>
 <section><div class="wrap"><div class="prog-grid" id="fullProgGrid"></div></div></section>
+<section class="approach-moved">
+<div class="wrap">
+<div class="sec-head center"><span class="eyebrow teal" data-tk="t047">How Mindora works</span><h2 data-tk="t048">A program, not a pile of appointments</h2><p data-tk="t049">Every child we support gets a structured program with four parts that work together — coherent, coordinated, and built to last.</p></div>
+<div class="comp-grid">
+<div class="comp-card"><div class="bar" style="background:var(--purple)"></div><div class="comp-num" data-tk="t050">01</div><h3 data-tk="t051">Direct work with your child</h3><p data-tk="t052">Structured, goal-directed sessions with a qualified professional — addressing communication, learning, sensory, motor, or behavioural needs.</p></div>
+<div class="comp-card"><div class="bar" style="background:var(--teal)"></div><div class="comp-num" data-tk="t053">02</div><h3 data-tk="t054">Building the people around them</h3><p data-tk="t055">Practical guidance for parents and teachers — the strategies used between sessions, where most lasting change actually happens.</p></div>
+<div class="comp-card"><div class="bar" style="background:var(--gold)"></div><div class="comp-num" data-tk="t056">03</div><h3 data-tk="t057">Coordination across everyone</h3><p data-tk="t058">Where several professionals are involved, we keep them working from one shared plan — no more contradictory advice.</p></div>
+<div class="comp-card"><div class="bar" style="background:var(--lilac)"></div><div class="comp-num" data-tk="t059">04</div><h3 data-tk="t060">Review and oversight</h3><p data-tk="t061">Every program is reviewed regularly and adjusted up or down. Support stays matched to your child's real, changing needs.</p></div>
+</div>
+</div>
+</section>
+
 <section class="approach">
 <div class="wrap">
 <div class="sec-head center"><span class="eyebrow" data-tk="t157">The Child Program in focus</span><h2 data-tk="t158">Support matched to your child's real needs</h2><p data-tk="t159">The level and intensity of support is never one-size-fits-all. It's assessed individually and adjusted as your child grows.</p></div>
@@ -710,7 +875,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div class="notice" style="margin-top:24px;"><strong data-tk="t166">Needs-based, not diagnosis-dependent.</strong> A formal diagnosis is not required to access support. The specifics of your child's program are discussed and agreed with you during intake and onboarding.</div>
 </div>
 </section>
-<section><div class="wrap"><div class="cta-band"><h2 data-tk="t167">Not sure which program fits?</h2><p data-tk="t168">That's exactly what an initial conversation is for. Reach out and we'll help you find the right starting point.</p><div class="hero-cta"><span class="btn" data-tk="t169" onclick="go('contact')" style="background:#fff;color:var(--teal)">Start a conversation</span></div></div></div></section>
+<section><div class="wrap"><div class="cta-band"><h2 data-tk="t167">Not sure which program fits?</h2><p data-tk="t168">That's exactly what an initial conversation is for. Reach out and we'll help you find the right starting point.</p><div class="hero-cta"><span class="btn btn-primary" data-tk="t169" onclick="go('contact')">Start a conversation</span></div></div></div></section>
 </div>
 <!-- ============================================================ PARENTS ============================================================ -->
 <div class="page theme-parents" id="page-parents">
@@ -727,7 +892,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div><div class="imgph" data-img="parents" style="min-height:400px;"><div class="ph-inner"><svg class="ph-pic" fill="none" height="40" viewbox="0 0 24 24" width="40"><path d="M12 21s-7-4.3-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.7-7 10-7 10z" stroke="currentColor" stroke-width="1.5"></path></svg><div class="ph-label" data-tk="t194">Photo: Parent &amp; child</div><div class="ph-note" data-tk="t195">Upload via the dashboard</div></div></div></div>
 </div></section>
 <section><div class="wrap"><div class="sec-head center"><span class="eyebrow gold" data-tk="t196">Common questions</span><h2 data-tk="t197">Questions parents often ask</h2></div><div class="faq" id="parentFaq"></div></div></section>
-<section><div class="wrap"><div class="cta-band"><h2 data-tk="t198">Tell us about your child</h2><p data-tk="t199">The first step is simple — a short message. We'll take it from there, gently and at your pace.</p><div class="hero-cta"><span class="btn" data-tk="t200" onclick="go('contact')" style="background:#fff;color:var(--teal)">Get in touch</span></div></div></div></section>
+<section><div class="wrap"><div class="cta-band"><h2 data-tk="t198">Tell us about your child</h2><p data-tk="t199">The first step is simple — a short message. We'll take it from there, gently and at your pace.</p><div class="hero-cta"><span class="btn btn-primary" data-tk="t200" onclick="go('contact')">Get in touch</span></div></div></div></section>
 </div>
 <!-- ============================================================ SCHOOLS ============================================================ -->
 <div class="page theme-schools" id="page-schools">
@@ -749,7 +914,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div class="detail-card"><h3 data-tk="t233" style="font-size:19px;margin-bottom:12px;color:#2E86C1;">Families</h3><p data-tk="t234" style="color:var(--ink-soft);font-size:14.5px;">Receive specialist support where their child already is, coordinated care, and regular progress updates.</p></div>
 </div></div>
 </section>
-<section><div class="wrap"><div class="cta-band"><h2 data-tk="t235">Explore a partnership</h2><p data-tk="t236">We'll share our School Partnership Information Pack and walk you through how it could work for your school.</p><div class="hero-cta"><span class="btn" data-tk="t237" onclick="go('contact')" style="background:#fff;color:var(--teal)">Contact us about partnership</span></div></div></div></section>
+<section><div class="wrap"><div class="cta-band"><h2 data-tk="t235">Explore a partnership</h2><p data-tk="t236">We'll share our School Partnership Information Pack and walk you through how it could work for your school.</p><div class="hero-cta"><span class="btn btn-primary" data-tk="t237" onclick="go('contact')">Contact us about partnership</span></div></div></div></section>
 </div>
 <!-- ============================================================ PROFESSIONALS ============================================================ -->
 <div class="page theme-pros" id="page-professionals">
@@ -771,7 +936,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div class="page" id="page-team">
 <section class="page-hero"><div class="wrap"><div class="crumb">Home <span data-tk="t256">/ Team</span></div><span class="eyebrow" data-tk="t257">Our team</span><h1 data-tk="t258">The people behind Mindora</h1><p data-tk="t259">A small, committed team building a better system for children, families, and the professionals who serve them.</p></div></section>
 <section><div class="wrap"><div class="team-grid" id="teamGrid" style="margin:0 auto;"></div></div></section>
-<section class="approach"><div class="wrap"><div class="cta-band"><h2 data-tk="t260">Want to join the team?</h2><p data-tk="t261">We're always interested in talking with qualified professionals who share our approach.</p><div class="hero-cta"><span class="btn" data-tk="t262" onclick="go('professionals')" style="background:#fff;color:var(--teal)">For Professionals</span></div></div></div></section>
+<section class="approach"><div class="wrap"><div class="cta-band"><h2 data-tk="t260">Want to join the team?</h2><p data-tk="t261">We're always interested in talking with qualified professionals who share our approach.</p><div class="hero-cta"><span class="btn btn-primary" data-tk="t262" onclick="go('professionals')">For Professionals</span></div></div></div></section>
 </div>
 <!-- ============================================================ NEWS ============================================================ -->
 <div class="page" id="page-news">
@@ -833,6 +998,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div class="foot-col"><h5 data-tk="t305">Who we help</h5><a data-tk="t306" onclick="go('parents')">For Parents</a><a data-tk="t307" onclick="go('schools')">For Schools</a><a data-tk="t308" onclick="go('professionals')">For Professionals</a><a data-tk="t309" onclick="go('events')">Events</a></div>
 <div class="foot-col foot-contact"><h5 data-tk="t310">Contact</h5><p><svg fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M3 5h18v14H3z" stroke="currentColor" stroke-width="1.6"></path><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.6"></path></svg> <span data-c="email">mindoraicds@gmail.com</span></p><p><svg fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path></svg> <span data-c="phone">0741 397 167</span></p><p><svg fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.6"></path></svg> <span data-c="location">Kisaasi, Kampala</span></p></div>
 </div>
+<div class="foot-news"><div><h5 data-tk="t099">Get Mindora updates</h5><p data-tk="t100">Occasional news, resources, and stories — straight to your inbox. No spam, ever.</p></div><div class="nl-form" id="nlForm"><input name="email" placeholder="Your email address" type="email"/><button class="btn btn-primary" data-tk="t101" onclick="submitForm(this,'#nlForm','Newsletter signup — Mindora')">Subscribe</button></div></div>
 <div class="foot-bottom"><div data-tk="t311">© 2026 Mindora Inclusive Child Development Services Co. Limited. All rights reserved.</div><div data-tk="t312">Registered in Uganda · Non-clinical developmental support</div></div>
 </div>
 </footer>
@@ -1062,7 +1228,14 @@ function isRealTestimonial(t){ return t && isRealText(t.quote) && !TEMPLATE_NAME
 function isRealNews(n){ return n && isRealText(n.title) && !TEMPLATE_NEWS.includes(String(n.title).trim()) && !/coming soon/i.test(String(n.date||'')); }
 
 function renderAll(){
-  document.getElementById('homeProgGrid').innerHTML = C.programs.map((p,i)=>progCard(p,i,true)).join('');
+  const PROG_GROUPS=[
+    {title:'Children & families', text:'Direct support for your child, and guidance for you at home.', idx:[0,1], color:'var(--purple)', icon:'M12 21s-7-4.3-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.7-7 10-7 10z'},
+    {title:'Schools & professionals', text:'Inclusion support for schools, and structure for the practitioners who deliver it.', idx:[2,3,4], color:'var(--teal)', icon:'M3 9l9-5 9 5-9 5-9-5zM7 11v5c0 1 2.2 2 5 2s5-1 5-2v-5'},
+    {title:'Research & tools', text:'Evidence, frameworks and the digital systems behind our work.', idx:[5,6], color:'var(--purple-mid)', icon:'M4 19h16M7 15V9M12 15V5M17 15v-4'}
+  ];
+  const used=new Set(PROG_GROUPS.flatMap(g=>g.idx));
+  C.programs.forEach((p,i)=>{ if(!used.has(i)) PROG_GROUPS[2].idx.push(i); });
+  document.getElementById('homeProgGrid').innerHTML = PROG_GROUPS.map(g=>{ const names=g.idx.map(i=>C.programs[i]).filter(Boolean); if(!names.length) return ''; return `<div class="prog-group reveal" onclick="go('programs')"><div class="pg-ic" style="background:${g.color}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="${g.icon}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><div class="pg-list">${names.map(p=>`<span class="pg-chip">${esc(p.name)}</span>`).join('')}</div></div>`; }).join('');
   document.getElementById('fullProgGrid').innerHTML = C.programs.map((p,i)=>progCard(p,i,false)).join('');
 
   document.getElementById('testiTrack').innerHTML = C.testimonials.filter(isRealTestimonial).map(t=>`<div class="testi-card reveal"><div class="quote-mark">\u201C</div><div class="q">${esc(t.quote)}</div><div class="who"><div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5"/></svg></div><div><div class="nm">${esc(t.name)}</div><div class="rl">${esc(t.role)}</div></div></div></div>`).join('');
@@ -1094,6 +1267,7 @@ function hydrate(){
   document.querySelectorAll('[data-c]').forEach(el=>{ const k=el.getAttribute('data-c'); const v=C.contact[k]; if(v==null) return; el.textContent=v; });
   document.querySelectorAll('[data-chref]').forEach(el=>{ const k=el.getAttribute('data-chref'); const v=C.contact[k]; if(v==null) return; if(k==='email') el.href='mailto:'+v; if(k==='phone') el.href='tel:'+v.replace(/\s+/g,''); });
   document.querySelectorAll('[data-social]').forEach(el=>{ const k=el.getAttribute('data-social'); const v=C.social[k]; if(v){ el.style.display=''; el.href=v; el.target='_blank'; el.rel='noopener'; el.onclick=null; } else { el.style.display='none'; } });
+  const heroImg=document.getElementById('heroImg'); if(heroImg && C.images && C.images.hero){ heroImg.removeAttribute('srcset'); heroImg.src=C.images.hero; const cr=document.getElementById('heroCredit'); if(cr) cr.style.display='none'; }
   document.querySelectorAll('[data-img]').forEach(el=>{ const k=el.getAttribute('data-img'); const src=C.images&&C.images[k]; if(src){ el.style.padding='0'; el.style.border='none'; el.innerHTML=imgFill(src, k); } });
 }
 
@@ -1202,8 +1376,8 @@ async function submitForm(btn, sel, subject){
 }
 
 /* REVEAL */
-(function tagReveal(){ ['.sec-head','.comp-card','.door','.hhh-card','.principle','.detail-card','.team-card','.cta-band','.split .prose','.split .imgph','.problem-item','.notice','.contact-info-card','.quick-card','.stat','.collage','.teaser-grid > div','.event-card','.partner-logo'].forEach(s=>document.querySelectorAll(s).forEach(el=>el.classList.add('reveal')));
-  document.querySelectorAll('.comp-grid,.prog-grid,.door-grid,.hhh,.principles,.card-grid-2,.card-grid-3,.news-grid,.problem-list,.quick-grid,.stats-grid,.partner-grid,.gallery-grid').forEach(g=>{[...g.children].forEach((c,i)=>{if(c.classList.contains('reveal'))c.style.transitionDelay=(i*0.07)+'s';});});
+(function tagReveal(){ ['.sec-head','.comp-card','.door','.hhh-card','.principle','.detail-card','.team-card','.cta-band','.split .prose','.split .imgph','.problem-item','.notice','.contact-info-card','.quick-card','.stat','.collage','.teaser-grid > div','.event-card','.partner-logo','.step','.reach','.foot-news'].forEach(s=>document.querySelectorAll(s).forEach(el=>el.classList.add('reveal')));
+  document.querySelectorAll('.comp-grid,.prog-grid,.door-grid,.hhh,.principles,.card-grid-2,.card-grid-3,.news-grid,.problem-list,.quick-grid,.stats-grid,.partner-grid,.gallery-grid,.steps,.prog-groups').forEach(g=>{[...g.children].forEach((c,i)=>{if(c.classList.contains('reveal'))c.style.transitionDelay=(i*0.07)+'s';});});
 })();
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
 function observeReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
