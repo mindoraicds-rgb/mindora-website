@@ -368,18 +368,19 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 .scrolltop:hover { background: var(--purple-deep); transform: translateY(-3px); }
 
 /* MOTION */
-.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
+.js .reveal { transform: translateY(14px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { transform: none; }
 .js .hero h1, .js .hero .hero-sub, .js .hero .hero-cta, .js .hero .hero-tagline, .js .hero .motif { opacity: 0; transform: translateY(22px); animation: heroIn .85s cubic-bezier(.2,.7,.2,1) forwards; }
 .hero .hero-sub { animation-delay: .12s; } .hero .hero-cta { animation-delay: .24s; } .hero .hero-tagline { animation-delay: .36s; } .hero .motif { animation-delay: .2s; }
 @keyframes heroIn { to { opacity: 1; transform: none; } }
 
 /* RESPONSIVE */
 @media (max-width: 980px) {
-  .nav-links { position: fixed; top: 116px; left: 0; right: 0; background: var(--cream); flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px 24px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); transform: translateY(-150%); transition: transform .3s ease; max-height: calc(100vh - 116px); overflow-y: auto; }
-  .nav-links.open { transform: translateY(0); }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px 24px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .nav-links.open { opacity: 1; visibility: visible; transform: none; }
   .nav-link { padding: 13px 12px; } .nav-cta { margin: 10px 0 0; }
-  .dd-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding: 0 0 0 16px; min-width: 0; background: transparent; }
+  .nav-link.has-dd { flex-wrap: wrap; }
+  .dd-menu { position: static; flex-basis: 100%; width: 100%; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding: 4px 0 0 16px; min-width: 0; background: transparent; }
   .has-dd:hover .dd-menu { } .dd-menu a { padding: 9px 8px; }
   .nav-toggle { display: block; }
   .hero-grid, .problem-grid, .split, .contact-grid, .teaser-grid, .nl-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -393,12 +394,37 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
   .event-card { grid-template-columns: 80px 1fr; } .event-card .btn { grid-column: 1 / -1; justify-content: center; }
   section { padding: 60px 0; } .hero { padding: 64px 0 76px; } .motif { max-width: 320px; }
   .foot-grid { grid-template-columns: 1fr 1fr; } .utility-left { gap: 14px; font-size: 12px; }
+  .utility-left { flex-wrap: nowrap; white-space: nowrap; min-width: 0; overflow: hidden; }
+}
+@media (max-width: 700px) {
+  .utility .utility-left .u-addr { display: none; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; } .foot-grid { grid-template-columns: 1fr; }
   .strip-inner { gap: 14px; } .hero-cta .btn { width: 100%; justify-content: center; }
   .utility .utility-left .u-addr { display: none; } .partner-grid { grid-template-columns: 1fr 1fr; }
+  .utility-social { display: none; }
 }
+@media (max-width: 400px) {
+  .utility-left { gap: 10px; font-size: 11.5px; }
+}
+/* UNFINISHED CONTENT: hidden from visitors until real content is added in content.js */
+.is-empty { display: none !important; }
+.split.no-media { grid-template-columns: 1fr; }
+.teaser-grid.no-media { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; text-align: center; }
+.empty-note { text-align: center; color: var(--ink-soft); font-size: 17px; padding: 20px 0; }
+.contact-tagline { display: none; }
+
+/* FLOATING WHATSAPP BUTTON */
+.wa-float { position: fixed; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 28px rgba(0,0,0,0.22); z-index: 95; transition: transform .2s ease, box-shadow .2s ease; }
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,0.26); }
+.wa-float[hidden] { display: none; }
+.scrolltop { bottom: 92px; right: 26px; }
+@media (max-width: 560px) {
+  .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+  .scrolltop { right: 18px; bottom: 80px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
@@ -784,7 +810,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 <div class="ci-item"><div class="ic"><svg fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M3 5h18v14H3z" stroke="currentColor" stroke-width="1.6"></path><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.6"></path></svg></div><div><div class="lbl" data-tk="t291">Email</div><div class="val" data-c="email">mindoraicds@gmail.com</div></div></div>
 <div class="ci-item"><div class="ic"><svg fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path></svg></div><div><div class="lbl" data-tk="t292">Phone</div><div class="val" data-c="phone">0741 397 167</div></div></div>
 <div class="ci-item"><div class="ic"><svg fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"></circle></svg></div><div><div class="lbl" data-tk="t293">Location</div><div class="val" data-c="location">Kisaasi, Kampala — Uganda</div></div></div>
-<div style="margin-top:26px;padding-top:24px;border-top:1px solid var(--line);"><div class="lbl" data-tk="t294" style="margin-bottom:8px;">Tagline</div><div data-tk="t295" style="font-family:var(--font-display);font-size:22px;color:var(--purple);font-style:italic;">Home, Hope &amp; Harmony</div></div>
+<div class="contact-tagline" style="margin-top:26px;padding-top:24px;border-top:1px solid var(--line);"><div class="lbl" data-tk="t294" style="margin-bottom:8px;">Tagline</div><div data-tk="t295" style="font-family:var(--font-display);font-size:22px;color:var(--purple);font-style:italic;">Home, Hope &amp; Harmony</div></div>
 </div></div>
 </div></section>
 </div>
@@ -811,6 +837,7 @@ footer.foot { background: var(--purple-deep); color: rgba(255,255,255,0.8); padd
 </div>
 </footer>
 <button aria-label="Back to top" class="scrolltop" id="scrollTop"><svg fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+<a aria-label="Chat with Mindora on WhatsApp" class="wa-float" hidden id="waFloat" rel="noopener" target="_blank" title="Chat with us on WhatsApp"><svg aria-hidden="true" fill="none" height="28" viewbox="0 0 24 24" width="28"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path><path d="M9.2 7.8c-.3 0-.7.1-.9.5-.3.5-.6 1.2-.4 2 .4 1.6 1.9 3.6 3.9 4.6 1.1.5 1.9.6 2.5.4.5-.2.9-.7 1-1.2.1-.3 0-.5-.3-.6l-1.4-.7c-.3-.1-.5 0-.7.2l-.5.6c-.9-.4-1.8-1.3-2.2-2.2l.5-.5c.2-.2.2-.4.1-.7l-.6-1.5c-.1-.2-.3-.4-.5-.4h-.5z" fill="currentColor"></path></svg></a>
 <script>
 /* ============================================================
    MINDORA CONTENT LAYER  (edited via the dashboard, admin.html)
@@ -1027,26 +1054,34 @@ function progCard(p,i,clickable){ const st=PROG_STYLE[i]||PROG_STYLE[0]; return 
 function imgFill(src,alt){ return `<img src="${src}" alt="${esc(alt||'')}" style="width:100%;height:100%;object-fit:cover;display:block;">`; }
 function phBox(label,h){ return `<div class="imgph reveal" style="${h?('min-height:'+h+'px;'):''}"><div class="ph-inner"><svg class="ph-pic" width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 16l4-4 3 3 3-3 4 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="ph-label" style="font-size:11px;">${esc(label||'Photo')}</div></div></div>`; }
 
+/* ---- WHAT COUNTS AS REAL CONTENT (template text stays hidden from visitors) ---- */
+const TEMPLATE_NAMES = ['Parent name','Head teacher','Professional name'];
+const TEMPLATE_NEWS = ['Your first article title goes here','A story about inclusion in schools','Practical tips families can use at home'];
+function isRealText(t){ const v=String(t==null?'':t).trim(); return !!v && !/^bio coming soon/i.test(v); }
+function isRealTestimonial(t){ return t && isRealText(t.quote) && !TEMPLATE_NAMES.includes(String(t.name||'').trim()) && !/^(This space is reserved|A partner school will share here|A professional in our network will describe)/.test(String(t.quote).trim()); }
+function isRealNews(n){ return n && isRealText(n.title) && !TEMPLATE_NEWS.includes(String(n.title).trim()) && !/coming soon/i.test(String(n.date||'')); }
+
 function renderAll(){
   document.getElementById('homeProgGrid').innerHTML = C.programs.map((p,i)=>progCard(p,i,true)).join('');
   document.getElementById('fullProgGrid').innerHTML = C.programs.map((p,i)=>progCard(p,i,false)).join('');
 
-  document.getElementById('testiTrack').innerHTML = C.testimonials.map(t=>`<div class="testi-card reveal"><div class="quote-mark">\u201C</div><div class="q">${esc(t.quote)}</div><div class="who"><div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5"/></svg></div><div><div class="nm">${esc(t.name)}</div><div class="rl">${esc(t.role)}</div></div></div></div>`).join('');
+  document.getElementById('testiTrack').innerHTML = C.testimonials.filter(isRealTestimonial).map(t=>`<div class="testi-card reveal"><div class="quote-mark">\u201C</div><div class="q">${esc(t.quote)}</div><div class="who"><div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5"/></svg></div><div><div class="nm">${esc(t.name)}</div><div class="rl">${esc(t.role)}</div></div></div></div>`).join('');
 
-  document.getElementById('partnerGrid').innerHTML = Array.from({length:5}).map(()=>`<div class="partner-logo reveal">Partner logo</div>`).join('');
+  document.getElementById('partnerGrid').innerHTML = (Array.isArray(C.partners)?C.partners:[]).filter(pt=>pt&&(pt.logo||pt.name)).map(pt=>`<div class="partner-logo reveal">${ pt.logo ? `<img src="${esc(pt.logo)}" alt="${esc(pt.name||'Partner')}" style="max-width:100%;max-height:100%;object-fit:contain;">` : esc(pt.name) }</div>`).join('');
 
   const newsCard = (n,idx) => `<div class="news-card reveal" onclick="go('news')"><div class="imgph" data-newsimg="${idx}">${ n.image ? imgFill(n.image,n.title) : `<div class="ph-inner"><svg class="ph-pic" width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 16l4-4 3 3 3-3 4 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="ph-label" style="font-size:11px;">Article image</div></div>` }</div><div class="nc-body"><div class="nc-meta"><span class="nc-cat">${esc(n.cat)}</span><span>${esc(n.date)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.excerpt)}</p></div></div>`;
-  document.getElementById('homeNews').innerHTML = C.news.slice(0,3).map(newsCard).join('');
-  document.getElementById('allNews').innerHTML = C.news.map(newsCard).join('');
+  const realNews = C.news.filter(isRealNews);
+  document.getElementById('homeNews').innerHTML = realNews.slice(0,3).map(newsCard).join('');
+  document.getElementById('allNews').innerHTML = realNews.map(newsCard).join('');
 
-  const gal = (C.gallery&&C.gallery.length) ? C.gallery : Array.from({length:9}).map(()=> '');
+  const gal = (C.gallery||[]).filter(Boolean);
   document.getElementById('galleryGrid').innerHTML = gal.map(src=> src ? `<div class="imgph reveal" style="min-height:240px;">${imgFill(src,'Gallery photo')}</div>` : `<div class="imgph reveal" style="min-height:240px;"><div class="ph-inner"><svg class="ph-pic" width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8.5" cy="10" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5 17l4-4 3 3 3-3 4 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="ph-label" style="font-size:11px;">Photo</div></div></div>`).join('');
 
   document.getElementById('eventList').innerHTML = C.events.map(e=>`<div class="event-card reveal"><div class="event-date"><div class="d">${esc(e.day)}</div><div class="m">${esc(e.month)}</div></div><div><h3>${esc(e.title)}</h3><div class="ev-meta"><span>${esc(e.m1)}</span><span>${esc(e.m2)}</span></div></div><span class="btn btn-outline" onclick="go('contact')">Notify me</span></div>`).join('');
 
   document.getElementById('statsGrid').innerHTML = C.stats.map(s=>`<div class="stat reveal"><div class="num" data-count="${esc(s.num)}" data-suffix="${esc(s.suffix)}">0</div><div class="lbl">${esc(s.label)}</div></div>`).join('');
 
-  document.getElementById('teamGrid').innerHTML = C.team.map(t=>`<div class="team-card reveal"><div class="imgph round">${ t.photo ? imgFill(t.photo,t.name) : `<div class="ph-inner"><svg class="ph-pic" width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5"/></svg><div class="ph-label" style="font-size:11px;">Photo</div></div>` }</div><h3>${esc(t.name)}</h3><div class="role">${esc(t.role)}</div><p>${esc(t.bio)}</p></div>`).join('');
+  document.getElementById('teamGrid').innerHTML = C.team.map(t=>`<div class="team-card reveal"><div class="imgph round">${ t.photo ? imgFill(t.photo,t.name) : `<div class="ph-inner"><svg class="ph-pic" width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5"/></svg><div class="ph-label" style="font-size:11px;">Photo</div></div>` }</div><h3>${esc(t.name)}</h3>${ t.role ? `<div class="role">${esc(t.role)}</div>` : '' }${ isRealText(t.bio) ? `<p>${esc(t.bio)}</p>` : '' }</div>`).join('');
 
   document.getElementById('parentFaq').innerHTML = C.faqs.map((f,i)=>`<div class="faq-item" data-i="${i}"><button class="faq-q" onclick="toggleFaq(${i})">${esc(f.q)}<span class="pm">+</span></button><div class="faq-a"><div class="faq-a-inner">${esc(f.a)}</div></div></div>`).join('');
 }
@@ -1058,7 +1093,7 @@ function hydrate(){
   document.querySelectorAll('[data-edit]').forEach(el=>{ const v=getPath(C, el.getAttribute('data-edit')); if(v!=null && v!=='') el.textContent=v; });
   document.querySelectorAll('[data-c]').forEach(el=>{ const k=el.getAttribute('data-c'); const v=C.contact[k]; if(v==null) return; el.textContent=v; });
   document.querySelectorAll('[data-chref]').forEach(el=>{ const k=el.getAttribute('data-chref'); const v=C.contact[k]; if(v==null) return; if(k==='email') el.href='mailto:'+v; if(k==='phone') el.href='tel:'+v.replace(/\s+/g,''); });
-  document.querySelectorAll('[data-social]').forEach(el=>{ const k=el.getAttribute('data-social'); const v=C.social[k]; if(v){ el.style.display=''; el.href=v; el.target='_blank'; el.rel='noopener'; el.onclick=null; } });
+  document.querySelectorAll('[data-social]').forEach(el=>{ const k=el.getAttribute('data-social'); const v=C.social[k]; if(v){ el.style.display=''; el.href=v; el.target='_blank'; el.rel='noopener'; el.onclick=null; } else { el.style.display='none'; } });
   document.querySelectorAll('[data-img]').forEach(el=>{ const k=el.getAttribute('data-img'); const src=C.images&&C.images[k]; if(src){ el.style.padding='0'; el.style.border='none'; el.innerHTML=imgFill(src, k); } });
 }
 
@@ -1082,6 +1117,41 @@ function applySections(){
   C.sections.forEach(s=>{ const el=map[s.key]; if(!el) return; if(s.on===false){ el.style.display='none'; } else { el.style.display=''; home.appendChild(el); } });
 }
 
+/* ---- HIDE UNFINISHED CONTENT ----
+   Visitors never see empty photo boxes, sample stories or editor notes.
+   Each part comes back by itself once real content is added in content.js:
+   photos (images, gallery, team photo, news image), real news, testimonials, partners. */
+function emptyNote(afterEl, text){ if(!afterEl||afterEl.parentElement.querySelector('.empty-note')) return; const p=document.createElement('p'); p.className='empty-note'; p.textContent=text; afterEl.insertAdjacentElement('afterend',p); }
+function hideUnfinished(){
+  // photo boxes that have no photo yet
+  document.querySelectorAll('.imgph').forEach(ph=>{
+    if(ph.querySelector('img')) return;
+    ph.classList.add('is-empty');
+    const holder=ph.parentElement;
+    if(holder && holder.children.length===1 && holder.parentElement && holder.parentElement.classList.contains('split')){ holder.classList.add('is-empty'); holder.parentElement.classList.add('no-media'); }
+  });
+  document.querySelectorAll('.collage').forEach(col=>{ if(!col.querySelector('img')){ col.classList.add('is-empty'); col.parentElement.classList.add('no-media'); } });
+  // home sections with nothing real in them yet
+  [['testimonials','testiTrack'],['partners','partnerGrid'],['news','homeNews']].forEach(([sec,id])=>{
+    const grid=document.getElementById(id); const el=document.querySelector('#page-home [data-section="'+sec+'"]');
+    if(el && grid && !grid.children.length) el.classList.add('is-empty');
+  });
+  // news and gallery pages
+  const allNews=document.getElementById('allNews'); if(allNews && !allNews.children.length){ allNews.classList.add('is-empty'); emptyNote(allNews,'New stories are coming soon.'); }
+  const gal=document.getElementById('galleryGrid'); if(gal && !gal.children.length){ gal.classList.add('is-empty'); document.querySelectorAll('.gallery-filters').forEach(f=>f.classList.add('is-empty')); emptyNote(gal,'Photos are coming soon.'); }
+  // notes written for the editor, not for visitors
+  ['t038','t090','t267','t277','t282'].forEach(k=>{ const el=document.querySelector('[data-tk="'+k+'"]'); if(el) (el.closest('.notice')||el).classList.add('is-empty'); });
+}
+
+/* ---- FLOATING WHATSAPP BUTTON (uses the phone number in content.js) ---- */
+(function setupWhatsApp(){
+  const btn=document.getElementById('waFloat'); if(!btn) return;
+  let d=String((C.contact&&(C.contact.whatsapp||C.contact.phone))||'').replace(/\D/g,'');
+  if(d.length===10 && d[0]==='0') d='256'+d.slice(1);
+  if(d.length<11) return;
+  btn.href='https://wa.me/'+d; btn.hidden=false;
+})();
+
 /* GALLERY FILTERS (visual only for now) */
 function bindGalleryFilters(){ document.querySelectorAll('.gfilter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.gfilter').forEach(x=>x.classList.remove('active'));b.classList.add('active');})); }
 
@@ -1091,6 +1161,7 @@ hydrate();
 applySections();
 applyText();
 bindGalleryFilters();
+hideUnfinished();
 
 /* ROUTING */
 function go(page){
@@ -1155,8 +1226,6 @@ runCounters();
 /* SCROLL TOP */
 document.getElementById('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
-/* UPLOAD BADGES */
-document.querySelectorAll('.imgph .ph-inner').forEach(inner=>{ if(inner.querySelector('.ph-up'))return; const b=document.createElement('span'); b.className='ph-up'; b.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Upload photo'; inner.appendChild(b); });
 </script>
 </body>
 </html>
