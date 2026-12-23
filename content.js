@@ -12,28 +12,28 @@ window.MINDORA_CONTENT = {
     "youtube": "https://youtube.com/@mindoraicds?si=DQIO5z_xNj5Jfu85"
   },
   "hero": {
-    "titleA": "Comprehensive support for your child",
+    "titleA": "Support that follows your child",
     "titleEm": "everywhere",
     "titleB": "they grow",
-    "sub": "Children don't develop in a therapy room alone. They grow at home, at school, in everyday life. Mindora brings structured, professional developmental support into the places your child actually lives and coordinates it all, so the parents never have to hold it together by themselves.",
+    "sub": "Children don't grow in a therapy room. They grow at home, at school and in everyday life. Mindora brings professional support to wherever your child is, from birth to adulthood, and keeps everyone working from one plan, so you don't have to carry it all on your own.",
     "btn1": "Find support for your child",
     "btn2": "How Mindora works"
   },
   "about": {
-    "title": "A better-built system for children who need more than their current environments can give",
-    "p1": "Mindora is a Ugandan organization that designs and delivers structured developmental and inclusion support for children; bringing qualified professionals, coordinated programs, individual and institutional consultancy/advisory, innovation & research, education and training and  real follow-through into homes, schools, and communities.",
-    "p2": "We were built by a clinician who watched children make progress in therapy rooms, only to lose it the moment they stepped back into a world that didn't know how to help. We exist to close that gap."
+    "title": "Support that does not stop at the therapy room door",
+    "p1": "Mindora is a Ugandan company based in Kikaya, Kampala. We plan and deliver developmental and inclusion support for children and young people, from birth to adulthood, with programs for a wide range of habilitation and rehabilitation needs. Our qualified professionals come to wherever the child is: at home, at school or in the community. We also train parents and teachers, advise schools and organisations, and build tools for the Ugandan context.",
+    "p2": "Mindora was founded by a speech and language therapist who watched children make progress in therapy sessions, then lose it once they went back to places that didn't know how to help. We exist to close that gap."
   },
   "stats": [
     {
       "num": "150",
       "suffix": "+",
-      "label": "Mindora Children Impacted"
+      "label": "Children supported"
     },
     {
       "num": "10",
       "suffix": "+",
-      "label": "Institutions/Schools Supported"
+      "label": "Schools and institutions supported"
     },
     {
       "num": "100",
@@ -43,37 +43,37 @@ window.MINDORA_CONTENT = {
     {
       "num": 100,
       "suffix": "+",
-      "label": "Professionals onboarded "
+      "label": "Professionals onboarded"
     }
   ],
   "programs": [
     {
       "name": "Child Program",
-      "short": "Direct, structured developmental support for individual children; the heart of what we do."
+      "short": "Structured support for your child, planned around their needs and reviewed as they grow."
     },
     {
       "name": "Parent Program",
-      "short": "Education, training, and navigation support for families walking the developmental journey."
+      "short": "Training and practical guidance for parents and caregivers, so progress carries on at home."
     },
     {
       "name": "Institution Program",
-      "short": "Partnerships with schools and clinics to embed inclusion support into real environments."
+      "short": "Partnerships with schools and clinics that bring inclusion support into everyday settings."
     },
     {
       "name": "Professionals Program",
-      "short": "Recruitment, development, and governance for the practitioners who deliver our work."
+      "short": "How we recruit, train and support the practitioners who work with Mindora."
     },
     {
       "name": "Consultancy & Advisory",
-      "short": "Strategic guidance to schools, organisations, and institutions on inclusion and program design."
+      "short": "Advice for schools and organisations on inclusion and on setting up programs."
     },
     {
       "name": "Innovation & Research",
-      "short": "Building evidence, tools, and frameworks for developmental support in the Ugandan context."
+      "short": "Research, tools and frameworks for developmental support in Uganda."
     },
     {
       "name": "Mindora Cloud",
-      "short": "Our digital platforms digital case management, reporting systems and the family portal."
+      "short": "Our digital systems: case records, progress reports and the family portal."
     }
   ],
   "team": [
@@ -84,7 +84,7 @@ window.MINDORA_CONTENT = {
       "photo": ""
     },
     {
-      "name": "Ssegirinya Emmanual",
+      "name": "Ssegirinya Emmanuel",
       "role": "",
       "bio": "Bio coming soon. ",
       "photo": ""
@@ -156,19 +156,23 @@ window.MINDORA_CONTENT = {
   "faqs": [
     {
       "q": "Does my child need a diagnosis to get support?",
-      "a": "No. Mindora support is needs-based, not diagnosis-dependent. If your child has or you suspect they have needs affecting communication, learning, participation, feeding, sensory processing, or development, we can help."
+      "a": "No. You don't need a diagnosis. If your child has, or you think they may have, needs affecting communication, learning, participation, feeding, sensory processing or development, we can help."
+    },
+    {
+      "q": "What ages do you work with?",
+      "a": "From birth to adulthood. Our programs cover a wide range of habilitation and rehabilitation needs, and we keep adding more."
     },
     {
       "q": "Where does the support happen?",
-      "a": "Wherever it makes most sense for your child; at their school, at home, or in partnership with a clinic."
+      "a": "Wherever your child is: at home, at school, in the community, or alongside a clinic they already attend. We come to you."
     },
     {
       "q": "How is the level of support decided?",
-      "a": "After an intake and assessment, your child is matched to a program based on assessed need, reviewed regularly."
+      "a": "After an intake and assessment, your child is matched to a program based on their needs. We review it regularly and adjust it as they grow."
     },
     {
       "q": "Do you replace what my child’s school already does?",
-      "a": "No, we complement it, bringing specialist professional input and coordination schools are not usually equipped to provide."
+      "a": "No. We work alongside it, bringing specialist input that most schools don't have on their own staff."
     },
     {
       "q": "Are you a clinic or a hospital?",
