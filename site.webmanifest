@@ -1,0 +1,12 @@
+{
+  "name": "Mindora",
+  "short_name": "Mindora",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ],
+  "theme_color": "#6C3483",
+  "background_color": "#FBF8FC",
+  "display": "browser",
+  "start_url": "/"
+}
